@@ -1773,6 +1773,7 @@ async function saqSave() {
 function saqSetup() {
   if (!Array.isArray(batch.students)) throw Error('بيانات حضور غير صالحة');
   saqMarks.clear();
+  for(const student of batch.students){if(student.present===true)saqMarks.set(student.code,{manual:true});}
   saqByToken = new Map(batch.students.filter((s) => s.token).map((s) => [s.token.toLowerCase(), s]));
   saqByCode = new Map(batch.students.map((s) => [s.code, s]));
   $('draftPanel').hidden = true;
