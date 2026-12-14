@@ -664,7 +664,7 @@ function openPaper(raw) {
   active = p;
   paused = true;
   const d = draft.get(p.token);
-  mode = d?.mode || (p.detail ? 'questions' : 'total');
+  mode = ['Sheet','Quiz'].includes(batch.type) ? 'total' : d?.mode || (p.detail ? 'questions' : 'total');
   txt('studentName', p.name);
   txt('studentInfo', p.code + ' | سكشن ' + p.section + ' | نموذج ' + p.model);
   txt(
@@ -673,7 +673,7 @@ function openPaper(raw) {
   );
   $('replaceRow').hidden = p.grade === '';
   $('replace').checked = d ? !!d.replace : p.grade !== '';
-  $('questionMode').hidden = !batch.questions.length;
+  $('questionMode').hidden = ['Sheet','Quiz'].includes(batch.type) || !batch.questions.length;
   $('grading').hidden = false;
   txt('gradeError', '');
   drawGrade();
@@ -925,7 +925,7 @@ $('totalMode').onclick = () => {
   }
 };
 $('questionMode').onclick = () => {
-  if (!saving) {
+  if (!saving && !['Sheet','Quiz'].includes(batch.type)) {
     mode = 'questions';
     drawGrade();
   }
@@ -1225,13 +1225,13 @@ function v35ReviewDraft() {
         choice = el('select');
       for (const [v, l] of [
         ['total', 'الدرجة النهائية'],
-        ...(batch.questions.length ? [['questions', 'درجات الأسئلة']] : [])
+        ...(!['Sheet','Quiz'].includes(batch.type) && batch.questions.length ? [['questions', 'درجات الأسئلة']] : [])
       ]) {
         const o = el('option', l);
         o.value = v;
         choice.append(o);
       }
-      choice.value = e.mode;
+      choice.value = ['Sheet','Quiz'].includes(batch.type) ? 'total' : e.mode;
       let inputs = [];
       function fieldDraw() {
         fields.replaceChildren();
