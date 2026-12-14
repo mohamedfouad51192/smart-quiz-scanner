@@ -24,6 +24,9 @@ body.attendanceMode button{touch-action:manipulation}body.attendanceMode #saqAtt
 .saqMobileDialog [data-unsaved="1"]{outline:2px solid #b7791f}
 .saqMobileDialog [hidden]{display:none!important}
 @media(max-width:760px){input,select,textarea{font-size:16px!important}.saqMobileDialog input,.saqMobileDialog select{min-height:42px;max-width:100%}.saqMobileDialog,.saqReviewTop{overflow-wrap:anywhere}.saqMobileDialog{overscroll-behavior:contain;max-height:91dvh}}
+</style><style id="rc13AttendanceMobile">
+body.attendanceMode main{display:flex;flex-direction:column;gap:5px;min-height:100dvh;max-width:620px;margin:0 auto;padding:5px 7px max(5px,env(safe-area-inset-bottom));}body.attendanceMode main>header{display:none}body.attendanceMode #connection{padding:5px 8px;margin:0}body.attendanceMode #connection h2{display:none}body.attendanceMode #connectionText{font-size:12px;line-height:1.3;margin:0;overflow-wrap:anywhere}body.attendanceMode #scanPanel{display:flex;flex-direction:column;gap:4px;margin:0;padding:5px}body.attendanceMode #scanPanel .stage{height:clamp(120px,34dvh,290px);min-height:100px;max-height:none;aspect-ratio:auto;flex:none}body.attendanceMode #status{font-size:18px!important;line-height:1.25;font-weight:800!important;text-align:center;padding:5px 4px!important;margin:0!important;min-height:0!important;max-height:none;overflow-wrap:anywhere}body.attendanceMode #scanPanel .zoomBar{margin:0;gap:4px}body.attendanceMode #scanPanel .zoomBar button{min-height:30px;padding:4px!important;font-size:15px}body.attendanceMode #scanPanel .actions{margin:0;gap:4px}body.attendanceMode #scanPanel .actions button{padding:5px!important;min-height:34px;font-size:14px}body.attendanceMode #scanPanel details{margin:0;padding:0}body.attendanceMode #scanPanel details summary{font-size:12px}body.attendanceMode #saqAttendancePanel{margin:0;padding:6px 8px}body.attendanceMode #saqAttendancePanel h2{font-size:17px;line-height:1.3;margin:0 0 4px}body.attendanceMode #saqAttendancePanel [data-last]{font-size:12px;line-height:1.3;margin:2px 0;white-space:normal}body.attendanceMode #saqAttendancePanel [data-actions]{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:3px 0 0}body.attendanceMode #saqAttendancePanel [data-actions] button{min-width:0!important;width:100%!important;min-height:36px;padding:6px!important;font-size:14px;white-space:normal;overflow-wrap:normal;word-break:normal}body.attendanceMode #saqAttendancePanel [data-actions] button:nth-child(2){grid-column:1/-1;grid-row:1;background:#198754;color:white;border-color:#198754}body.attendanceMode #saqAttendancePanel [role=status]:empty{display:none}body.attendanceMode #testHistory{display:none!important}.rc13AttendanceReviewTop{display:block!important;position:sticky;top:0;padding:4px 0 7px!important;background:#fff;z-index:3}.rc13AttendanceReviewTop h3{font-size:19px;line-height:1.3;margin:4px 0!important}.rc13AttendanceReviewTop p{font-size:15px;line-height:1.3;margin:4px 0!important}.rc13ReviewFilters,.rc13ReviewActions{display:grid;grid-template-columns:minmax(0,1fr) minmax(90px,.6fr);gap:5px;margin:5px 0;align-items:center}.rc13ReviewActions{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}.rc13ReviewFilters>* ,.rc13ReviewActions>*{width:100%!important;min-width:0!important;max-width:100%!important;height:auto!important;min-height:40px!important;max-height:none!important;margin:0!important;padding:6px!important;font-size:15px!important;line-height:1.25!important;align-self:center;overflow-wrap:normal!important;word-break:normal!important;white-space:normal!important}.rc13ReviewActions button:first-child{background:#198754;color:white;border-color:#198754}.saqReviewRow{padding:8px 2px!important;align-items:center!important}.rc13StudentInfo{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}.rc13StudentInfo strong{font-size:15px;font-weight:700;line-height:1.25}.rc13StudentInfo small{font-size:12px;color:#53697b}body.rc34Review .saqMobileDialog:has(.rc13AttendanceReviewTop){padding:8px 10px max(8px,env(safe-area-inset-bottom));max-height:100dvh;overflow-y:auto}
+@media(max-height:710px){body.attendanceMode #scanPanel .stage{height:clamp(100px,27dvh,220px)}body.attendanceMode #saqAttendancePanel [data-last]{display:none}body.attendanceMode #status{font-size:16px!important}}@media(orientation:landscape) and (max-height:500px){body.attendanceMode main{min-height:0}body.attendanceMode #scanPanel .stage{height:150px}}
 </style></head><body><main>
 <header><h1>Smart QR Scanner</h1><div class="muted">V3.5 DEV RC3 – Optimized — الرصد والحضور</div></header>
 <section class="panel" id="connection"><h2>جلسة الرصد</h2><p id="connectionText">افتح رابط الرصد من داخل المادة والكويز في النظام التجريبي. بدون رابط يمكنك اختبار الكاميرا فقط.</p><button id="connect" hidden>اتصال بالدفعة</button></section><section class="panel" id="scanPanel"><div class="stage" id="stage" data-state="idle"><video id="video" playsinline webkit-playsinline muted autoplay hidden></video><span id="placeholder">اضغط تشغيل الكاميرا</span><div id="aim" class="aim" hidden></div><span id="stageFlag" class="stageFlag">الكاميرا متوقفة</span></div>
@@ -1511,7 +1514,7 @@ function saqScan(raw) {
   }
   saqMarks.set(s.code, { token: s.token });
   stageState('read', '✓ حاضر — ' + saqMarks.size);
-  status('✓ ' + saqMarks.size + ' | ' + s.name + ' | ' + s.code, 'ok');
+  status('✓ ' + s.name + ' — تم تسجيل الحضور', 'ok');
   scanFeedback(true);
   const st = $('stage');
   st.classList.remove('rc34Flash');
@@ -1531,12 +1534,22 @@ function saqDraw() {
   saqPanel.querySelector('[data-last]').textContent = saqMarks.size
     ? 'آخر تسجيلات: ' +
       [...saqMarks.keys()]
-        .slice(-3)
+        .slice(-1)
         .reverse()
         .map((code, i) => saqMarks.size - i + '. ' + (saqByCode.get(code)?.name || code) + ' (' + code + ')')
         .join('\n')
     : 'لم يتم تسجيل أي طالب بعد';
   for (const b of saqButtons) b.disabled = saving;
+}
+function rc13AttendanceApprove() {
+  if (!batch || saving || saqSaved || saqUncertain || approvalPhase === 'attendanceConfirm') return;
+  stopCamera();
+  const p = saqMarks.size, total = batch.students.length;
+  approvalPhase = 'attendanceConfirm';
+  approvalShow('confirm', 'اعتماد الحضور وإنهاء الجلسة', 'حاضر: '+p+'\nغائب: '+(total-p)+'\nالإجمالي: '+total+'\nسيتم تسجيل غير المحددين غائبًا وقفل اللقاء.', [
+    ['اعتماد نهائي', () => {if(approvalPhase!=='attendanceConfirm')return; saqSave();}, true],
+    ['إلغاء', () => {approvalPhase='';approvalDialog.close();}, false]
+  ]);
 }
 function saqReviewOpen() {
   if (!batch || saving || saqSaved) return;
@@ -1568,22 +1581,13 @@ function saqReviewOpen() {
   list.className = 'saqReviewList';
   const confirmSave = btn('اعتماد الحضور وإنهاء الجلسة', () => {
     if (saqUncertain) return;
-    const p = saqMarks.size,
-      total = batch.students.length;
-    if (
-      !confirm(
-        'تأكيد حفظ جلسة الحضور؟\nحاضر: ' +
-          p +
-          '\nغائب: ' +
-          (total - p) +
-          '\nسيتم تسجيل كل غير المحددين غائبًا وقفل الجلسة.'
-      )
-    )
-      return;
     d.close();
-    saqSave();
+    rc13AttendanceApprove();
   });
-  top.append(title, count, search, mode, confirmSave, close);
+  top.classList.add('rc13AttendanceReviewTop');
+  const filters=el('div');filters.className='rc13ReviewFilters';filters.append(search,mode);
+  const actions=el('div');actions.className='rc13ReviewActions';actions.append(confirmSave,close);
+  top.append(title,count,filters,actions);
   function draw() {
     count.textContent = 'حاضر ' + saqMarks.size + ' | غائب ' + (batch.students.length - saqMarks.size);
     confirmSave.disabled = saqUncertain;
@@ -1612,11 +1616,8 @@ function saqReviewOpen() {
         saqDraw();
         draw();
       };
-      const names = el(
-        'span',
-        s.name + ' | ' + s.code + ' | سكشن ' + s.section + (s.token ? '' : ' — بدون بطاقة')
-      );
-      label.append(box, names);
+      const names = el('span');names.className='rc13StudentInfo';names.append(el('strong',s.name),el('small',s.code+' | سكشن '+s.section+(s.token?'':' — بدون بطاقة')));
+      label.append(box,names);
       list.append(label);
     }
   }
@@ -1725,6 +1726,7 @@ async function saqSave() {
           () => {
             approvalPhase = '';
             approvalDialog.close();
+            saqClose(false);
           },
           true
         ]
@@ -1796,7 +1798,7 @@ function saqSetup() {
   actions.dataset.actions = '1';
   saqButtons = [
     btn('مراجعة الحضور / إدخال يدوي', saqReviewOpen),
-    btn('اعتماد الحضور', saqReviewOpen),
+    btn('اعتماد الحضور', rc13AttendanceApprove),
     btn('إلغاء الجلسة', () => saqClose(true))
   ];
   actions.append(...saqButtons);
