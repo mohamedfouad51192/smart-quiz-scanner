@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><title>Smart QR Scanner — V3.5 DEV RC3 – Optimized</title>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><title>Smart QR Scanner — V3.6 PRO RC2.3 – Smart QR Scanner</title>
 <style>
 :root{font-family:system-ui,-apple-system,Arial,sans-serif;color:#16334b;background:#eef3f6}*{box-sizing:border-box}body{margin:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}main{max-width:620px;margin:auto;padding:14px}header{background:#173b57;color:white;border-radius:12px;padding:15px;margin-bottom:12px}h1{font-size:21px;margin:0 0 6px}p{margin:6px 0;line-height:1.6}.muted{font-size:13px;color:#5c7181}header .muted{color:#d9e8f0}.panel{background:white;border:1px solid #dbe4eb;border-radius:12px;padding:12px;margin-bottom:12px}.stage{position:relative;background:#101c27;border-radius:10px;overflow:hidden;aspect-ratio:4/3;display:grid;place-items:center;color:#e2e8f0}video{position:absolute;width:100%;height:100%;object-fit:contain}video[hidden]{display:none}.aim{position:absolute;width:52%;aspect-ratio:1;border:2px solid #8ae8ba;border-radius:14px;box-shadow:0 0 0 100vmax #0003;pointer-events:none}.aim[hidden]{display:none}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}button,label.file{border:1px solid #c6d3dc;border-radius:9px;min-height:46px;padding:10px 12px;font:inherit;font-weight:650;color:#173b57;background:#fff;cursor:pointer;text-align:center;flex:1}button.primary{color:white;background:#066c98;border-color:#066c98}button:disabled{opacity:.48;cursor:default}button.next{background:#176747;color:white;border-color:#176747}input[type=file]{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}label:focus-within,button:focus-visible{outline:3px solid #76bbde;outline-offset:2px}#status{white-space:pre-wrap;overflow-wrap:anywhere;padding:10px;border-radius:8px;background:#e9f2fa;line-height:1.6}#status[data-kind=error]{background:#fff0ee;color:#8d2119}#status[data-kind=ok]{background:#e9f6ee;color:#145a36}.diagnostics{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.diagnostics div{background:#f0f4f7;padding:8px;border-radius:7px;font-size:13px}.diagnostics b{display:block;margin-top:4px}#result{overflow-wrap:anywhere}code{display:block;direction:ltr;text-align:left;font-size:13px;user-select:all;word-break:break-all;background:#f1f4f6;border-radius:6px;padding:10px;margin:8px 0}.history{padding:0;list-style:none;margin:0}.history li{border-bottom:1px solid #e4ebf0;padding:7px 0;font-size:13px}.history span{display:block;color:#596d7c;direction:ltr;text-align:left;overflow-wrap:anywhere}h2{font-size:16px;margin:0 0 8px}details summary{cursor:pointer;font-weight:650}#count{float:left;font-size:13px;color:#526775}#photoPreview{max-width:100%;max-height:240px;object-fit:contain;margin-top:8px} [hidden]{display:none!important}
 #grading input:not([type=checkbox]),#draftPanel input{width:100%;padding:10px;font-size:18px;border:1px solid #b6c8d5;border-radius:8px;margin:5px 0}#gradeControls label{display:block;margin:6px 0}.markGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.markGrid button{min-width:0;padding:12px 4px}.draftRow{display:flex;align-items:center;gap:5px;padding:8px 0;border-bottom:1px solid #dde5eb}.draftRow span{flex:1}.draftRow button{flex:none;padding:5px 8px}#gradeError{color:#ad2b20}#replaceRow[hidden],#grading[hidden],#draftPanel[hidden],#testHistory[hidden]{display:none!important}
@@ -28,7 +28,7 @@ body.attendanceMode button{touch-action:manipulation}body.attendanceMode #saqAtt
 body.attendanceMode main{display:flex;flex-direction:column;gap:5px;min-height:100dvh;max-width:620px;margin:0 auto;padding:5px 7px max(5px,env(safe-area-inset-bottom));}body.attendanceMode main>header{display:none}body.attendanceMode #connection{padding:5px 8px;margin:0}body.attendanceMode #connection h2{display:none}body.attendanceMode #connectionText{font-size:12px;line-height:1.3;margin:0;overflow-wrap:anywhere}body.attendanceMode #scanPanel{display:flex;flex-direction:column;gap:4px;margin:0;padding:5px}body.attendanceMode #scanPanel .stage{height:clamp(120px,34dvh,290px);min-height:100px;max-height:none;aspect-ratio:auto;flex:none}body.attendanceMode #status{font-size:18px!important;line-height:1.25;font-weight:800!important;text-align:center;padding:5px 4px!important;margin:0!important;min-height:0!important;max-height:none;overflow-wrap:anywhere}body.attendanceMode #scanPanel .zoomBar{margin:0;gap:4px}body.attendanceMode #scanPanel .zoomBar button{min-height:30px;padding:4px!important;font-size:15px}body.attendanceMode #scanPanel .actions{margin:0;gap:4px}body.attendanceMode #scanPanel .actions button{padding:5px!important;min-height:34px;font-size:14px}body.attendanceMode #scanPanel details{margin:0;padding:0}body.attendanceMode #scanPanel details summary{font-size:12px}body.attendanceMode #saqAttendancePanel{margin:0;padding:6px 8px}body.attendanceMode #saqAttendancePanel h2{font-size:17px;line-height:1.3;margin:0 0 4px}body.attendanceMode #saqAttendancePanel [data-last]{font-size:12px;line-height:1.3;margin:2px 0;white-space:normal}body.attendanceMode #saqAttendancePanel [data-actions]{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:3px 0 0}body.attendanceMode #saqAttendancePanel [data-actions] button{min-width:0!important;width:100%!important;min-height:36px;padding:6px!important;font-size:14px;white-space:normal;overflow-wrap:normal;word-break:normal}body.attendanceMode #saqAttendancePanel [data-actions] button:nth-child(2){grid-column:1/-1;grid-row:1;background:#198754;color:white;border-color:#198754}body.attendanceMode #saqAttendancePanel [role=status]:empty{display:none}body.attendanceMode #testHistory{display:none!important}.rc13AttendanceReviewTop{display:block!important;position:sticky;top:0;padding:4px 0 7px!important;background:#fff;z-index:3}.rc13AttendanceReviewTop h3{font-size:19px;line-height:1.3;margin:4px 0!important}.rc13AttendanceReviewTop p{font-size:15px;line-height:1.3;margin:4px 0!important}.rc13ReviewFilters,.rc13ReviewActions{display:grid;grid-template-columns:minmax(0,1fr) minmax(90px,.6fr);gap:5px;margin:5px 0;align-items:center}.rc13ReviewActions{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}.rc13ReviewFilters>* ,.rc13ReviewActions>*{width:100%!important;min-width:0!important;max-width:100%!important;height:auto!important;min-height:40px!important;max-height:none!important;margin:0!important;padding:6px!important;font-size:15px!important;line-height:1.25!important;align-self:center;overflow-wrap:normal!important;word-break:normal!important;white-space:normal!important}.rc13ReviewActions button:first-child{background:#198754;color:white;border-color:#198754}.saqReviewRow{padding:8px 2px!important;align-items:center!important}.rc13StudentInfo{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}.rc13StudentInfo strong{font-size:15px;font-weight:700;line-height:1.25}.rc13StudentInfo small{font-size:12px;color:#53697b}body.rc34Review .saqMobileDialog:has(.rc13AttendanceReviewTop){padding:8px 10px max(8px,env(safe-area-inset-bottom));max-height:100dvh;overflow-y:auto}
 @media(max-height:710px){body.attendanceMode #scanPanel .stage{height:clamp(100px,27dvh,220px)}body.attendanceMode #saqAttendancePanel [data-last]{display:none}body.attendanceMode #status{font-size:16px!important}}@media(orientation:landscape) and (max-height:500px){body.attendanceMode main{min-height:0}body.attendanceMode #scanPanel .stage{height:150px}}
 </style></head><body><main>
-<header><h1>Smart QR Scanner</h1><div class="muted">V3.5 DEV RC3 – Optimized — الرصد والحضور</div></header>
+<header><h1>Smart QR Scanner</h1><div class="muted">V3.6 PRO RC2.3 – Smart QR Scanner — الرصد والحضور</div></header>
 <section class="panel" id="connection"><h2>جلسة الرصد</h2><p id="connectionText">افتح رابط الرصد من داخل المادة والكويز في النظام التجريبي. بدون رابط يمكنك اختبار الكاميرا فقط.</p><button id="connect" hidden>اتصال بالدفعة</button></section><section class="panel" id="scanPanel"><div class="stage" id="stage" data-state="idle"><video id="video" playsinline webkit-playsinline muted autoplay hidden></video><span id="placeholder">اضغط تشغيل الكاميرا</span><div id="aim" class="aim" hidden></div><span id="stageFlag" class="stageFlag">الكاميرا متوقفة</span></div>
 <p id="status" role="status" aria-live="polite">جارٍ فحص البيئة…</p><div class="zoomBar"><span>تقريب</span><button data-zoom="1" aria-pressed="false">1×</button><button data-zoom="1.5" aria-pressed="true">1.5×</button><button data-zoom="2" aria-pressed="false">2×</button><button data-zoom="3" aria-pressed="false">3×</button></div><div class="actions"><button class="primary" id="start">تشغيل الكاميرا</button><button id="stop" disabled>إيقاف</button></div><details class="cameraOptions" id="cameraOptions"><summary>خيارات الكاميرا والصورة والتشخيص</summary><label>عدسة الكاميرا <select id="cameraSelect"><option value="">الخلفية تلقائيًا</option></select></label><div class="actions"><label class="file">تصوير QR<input id="capture" type="file" accept="image/*" capture="environment"></label><label class="file">اختيار صورة<input id="upload" type="file" accept="image/*"></label></div>
 <img id="photoPreview" alt="الصورة المختارة" hidden>
@@ -528,11 +528,15 @@ document.addEventListener('visibilitychange', () => {
 // Scoped RC1 transport. No shared OAuth secret, no student records bundled with this static page.
 const DEV_ENDPOINT =
   'https://script.google.com/macros/s/AKfycbwf5F0FNw8SdD6UoB1LCADVCqb7ksNcuMbTmu8rWANs1T7nwiqJXyg7njl3SahOTBk/exec';
+const TRUSTED_ENDPOINTS = new Set([DEV_ENDPOINT,
+  'https://script.google.com/macros/s/AKfycbzgpEd1gAhpIttKYVvm_qcjF1jKc-74XlY4nHpfs4TfYOqdBWhYGYFaiRaRNzdoUOmE/exec',
+  'https://script.google.com/macros/s/AKfycbxgvwR7qlW8CYSDNzu0ynNHFEt_iCryU_JBbDJS5G_GTnJlD3--80ZeDo5gJNYW1Nj1vA/exec']);
+const durableAttendance = new URLSearchParams(location.search).get('v') === 'att36pro23';
 const args = new URLSearchParams(location.hash.slice(1));
 let ticket = args.get('ticket') || '',
   endpoint = args.get('endpoint') || '';
 const linked = !!(ticket || endpoint);
-if (linked) history.replaceState(null, '', location.pathname + location.search);
+if (linked && !durableAttendance) history.replaceState(null, '', location.pathname + location.search);
 let session = '',
   expires = 0,
   batch = null,
@@ -562,7 +566,7 @@ function normalize(v) {
     .replace('٫', '.');
 }
 async function api(action, data = {}) {
-  if (endpoint !== DEV_ENDPOINT) throw Error('رابط ليس خاصًا ببيئة DEV الحالية');
+  if (!TRUSTED_ENDPOINTS.has(endpoint)) throw Error('رابط ليس تابعًا لمشروع معتمد');
   const body = { protocol: 'SQRC1', action, ...data };
   if (action !== 'redeem') {
     if (!session || Date.now() >= expires) throw Error('انتهت الجلسة؛ افتح رابطًا جديدًا من النظام');
@@ -1817,24 +1821,25 @@ function saqSetup() {
       batch.week +
       ' | ' +
       batch.date +
-      ' — 30 دقيقة.'
+      (durableAttendance ? ' — متاح حتى انتهاء جلسة الدخول أو إغلاق اللقاء.' : ' — 30 دقيقة.')
   );
   saqDraw();
   status('شغّل الكاميرا وامسح بطاقات الطلاب. لا تحتاج للضغط على التالي.');
 }
 
 async function connect() {
-  if (!ticket || !/^([a-f0-9]{64})$/i.test(ticket) || endpoint !== DEV_ENDPOINT) {
+  if (!ticket || !/^([a-f0-9]{64})$/i.test(ticket) || !TRUSTED_ENDPOINTS.has(endpoint)) {
     txt('connectionText', 'رابط غير صالح؛ أنشئ رابطًا جديدًا من النظام.');
     return;
   }
   $('connect').disabled = true;
-  txt('connectionText', 'جارٍ الربط بالدفعة التجريبية…');
+  txt('connectionText', 'جارٍ الاتصال بجلسة الرصد…');
   try {
     const r = await api('redeem', { ticket });
     session = r.session;
     expires = r.expires;
     batch = r.data;
+    if (durableAttendance) history.replaceState(null, '', location.pathname + location.search);
     ticket = '';
     $('connect').hidden = true;
     $('draftPanel').hidden = false;
@@ -1849,14 +1854,15 @@ async function connect() {
     drawDraft();
     status('شغّل الكاميرا لبدء الرصد.');
   } catch (e) {
-    ticket = '';
+    if (!durableAttendance) ticket = '';
     txt(
       'connectionText',
       'تعذر الربط: ' +
         e.message +
         ' — ارجع للنظام وأنشئ رابطًا جديدًا. إذا كان الخطأ Network / Failed to fetch فقد تكون قيود CORS أو إعداد النشر.'
     );
-    $('connect').hidden = true;
+    $('connect').hidden = !durableAttendance;
+    $('connect').disabled = !durableAttendance;
   }
 }
 if (linked) {
