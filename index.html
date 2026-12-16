@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><title>Smart QR Scanner — V3.6 PRO RC2.3 – Smart QR Scanner</title>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="referrer" content="no-referrer"><title>Smart QR Scanner — V3.6 PRO RC2.8 – Smart QR Scanner</title>
 <style>
 :root{font-family:system-ui,-apple-system,Arial,sans-serif;color:#16334b;background:#eef3f6}*{box-sizing:border-box}body{margin:0;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}main{max-width:620px;margin:auto;padding:14px}header{background:#173b57;color:white;border-radius:12px;padding:15px;margin-bottom:12px}h1{font-size:21px;margin:0 0 6px}p{margin:6px 0;line-height:1.6}.muted{font-size:13px;color:#5c7181}header .muted{color:#d9e8f0}.panel{background:white;border:1px solid #dbe4eb;border-radius:12px;padding:12px;margin-bottom:12px}.stage{position:relative;background:#101c27;border-radius:10px;overflow:hidden;aspect-ratio:4/3;display:grid;place-items:center;color:#e2e8f0}video{position:absolute;width:100%;height:100%;object-fit:contain}video[hidden]{display:none}.aim{position:absolute;width:52%;aspect-ratio:1;border:2px solid #8ae8ba;border-radius:14px;box-shadow:0 0 0 100vmax #0003;pointer-events:none}.aim[hidden]{display:none}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}button,label.file{border:1px solid #c6d3dc;border-radius:9px;min-height:46px;padding:10px 12px;font:inherit;font-weight:650;color:#173b57;background:#fff;cursor:pointer;text-align:center;flex:1}button.primary{color:white;background:#066c98;border-color:#066c98}button:disabled{opacity:.48;cursor:default}button.next{background:#176747;color:white;border-color:#176747}input[type=file]{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}label:focus-within,button:focus-visible{outline:3px solid #76bbde;outline-offset:2px}#status{white-space:pre-wrap;overflow-wrap:anywhere;padding:10px;border-radius:8px;background:#e9f2fa;line-height:1.6}#status[data-kind=error]{background:#fff0ee;color:#8d2119}#status[data-kind=ok]{background:#e9f6ee;color:#145a36}.diagnostics{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.diagnostics div{background:#f0f4f7;padding:8px;border-radius:7px;font-size:13px}.diagnostics b{display:block;margin-top:4px}#result{overflow-wrap:anywhere}code{display:block;direction:ltr;text-align:left;font-size:13px;user-select:all;word-break:break-all;background:#f1f4f6;border-radius:6px;padding:10px;margin:8px 0}.history{padding:0;list-style:none;margin:0}.history li{border-bottom:1px solid #e4ebf0;padding:7px 0;font-size:13px}.history span{display:block;color:#596d7c;direction:ltr;text-align:left;overflow-wrap:anywhere}h2{font-size:16px;margin:0 0 8px}details summary{cursor:pointer;font-weight:650}#count{float:left;font-size:13px;color:#526775}#photoPreview{max-width:100%;max-height:240px;object-fit:contain;margin-top:8px} [hidden]{display:none!important}
 #grading input:not([type=checkbox]),#draftPanel input{width:100%;padding:10px;font-size:18px;border:1px solid #b6c8d5;border-radius:8px;margin:5px 0}#gradeControls label{display:block;margin:6px 0}.markGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.markGrid button{min-width:0;padding:12px 4px}.draftRow{display:flex;align-items:center;gap:5px;padding:8px 0;border-bottom:1px solid #dde5eb}.draftRow span{flex:1}.draftRow button{flex:none;padding:5px 8px}#gradeError{color:#ad2b20}#replaceRow[hidden],#grading[hidden],#draftPanel[hidden],#testHistory[hidden]{display:none!important}
@@ -28,7 +28,7 @@ body.attendanceMode button{touch-action:manipulation}body.attendanceMode #saqAtt
 body.attendanceMode main{display:flex;flex-direction:column;gap:5px;min-height:100dvh;max-width:620px;margin:0 auto;padding:5px 7px max(5px,env(safe-area-inset-bottom));}body.attendanceMode main>header{display:none}body.attendanceMode #connection{padding:5px 8px;margin:0}body.attendanceMode #connection h2{display:none}body.attendanceMode #connectionText{font-size:12px;line-height:1.3;margin:0;overflow-wrap:anywhere}body.attendanceMode #scanPanel{display:flex;flex-direction:column;gap:4px;margin:0;padding:5px}body.attendanceMode #scanPanel .stage{height:clamp(120px,34dvh,290px);min-height:100px;max-height:none;aspect-ratio:auto;flex:none}body.attendanceMode #status{font-size:18px!important;line-height:1.25;font-weight:800!important;text-align:center;padding:5px 4px!important;margin:0!important;min-height:0!important;max-height:none;overflow-wrap:anywhere}body.attendanceMode #scanPanel .zoomBar{margin:0;gap:4px}body.attendanceMode #scanPanel .zoomBar button{min-height:30px;padding:4px!important;font-size:15px}body.attendanceMode #scanPanel .actions{margin:0;gap:4px}body.attendanceMode #scanPanel .actions button{padding:5px!important;min-height:34px;font-size:14px}body.attendanceMode #scanPanel details{margin:0;padding:0}body.attendanceMode #scanPanel details summary{font-size:12px}body.attendanceMode #saqAttendancePanel{margin:0;padding:6px 8px}body.attendanceMode #saqAttendancePanel h2{font-size:17px;line-height:1.3;margin:0 0 4px}body.attendanceMode #saqAttendancePanel [data-last]{font-size:12px;line-height:1.3;margin:2px 0;white-space:normal}body.attendanceMode #saqAttendancePanel [data-actions]{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:3px 0 0}body.attendanceMode #saqAttendancePanel [data-actions] button{min-width:0!important;width:100%!important;min-height:36px;padding:6px!important;font-size:14px;white-space:normal;overflow-wrap:normal;word-break:normal}body.attendanceMode #saqAttendancePanel [data-actions] button:nth-child(2){grid-column:1/-1;grid-row:1;background:#198754;color:white;border-color:#198754}body.attendanceMode #saqAttendancePanel [role=status]:empty{display:none}body.attendanceMode #testHistory{display:none!important}.rc13AttendanceReviewTop{display:block!important;position:sticky;top:0;padding:4px 0 7px!important;background:#fff;z-index:3}.rc13AttendanceReviewTop h3{font-size:19px;line-height:1.3;margin:4px 0!important}.rc13AttendanceReviewTop p{font-size:15px;line-height:1.3;margin:4px 0!important}.rc13ReviewFilters,.rc13ReviewActions{display:grid;grid-template-columns:minmax(0,1fr) minmax(90px,.6fr);gap:5px;margin:5px 0;align-items:center}.rc13ReviewActions{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr)}.rc13ReviewFilters>* ,.rc13ReviewActions>*{width:100%!important;min-width:0!important;max-width:100%!important;height:auto!important;min-height:40px!important;max-height:none!important;margin:0!important;padding:6px!important;font-size:15px!important;line-height:1.25!important;align-self:center;overflow-wrap:normal!important;word-break:normal!important;white-space:normal!important}.rc13ReviewActions button:first-child{background:#198754;color:white;border-color:#198754}.saqReviewRow{padding:8px 2px!important;align-items:center!important}.rc13StudentInfo{display:flex;flex-direction:column;gap:2px;flex:1;min-width:0}.rc13StudentInfo strong{font-size:15px;font-weight:700;line-height:1.25}.rc13StudentInfo small{font-size:12px;color:#53697b}body.rc34Review .saqMobileDialog:has(.rc13AttendanceReviewTop){padding:8px 10px max(8px,env(safe-area-inset-bottom));max-height:100dvh;overflow-y:auto}
 @media(max-height:710px){body.attendanceMode #scanPanel .stage{height:clamp(100px,27dvh,220px)}body.attendanceMode #saqAttendancePanel [data-last]{display:none}body.attendanceMode #status{font-size:16px!important}}@media(orientation:landscape) and (max-height:500px){body.attendanceMode main{min-height:0}body.attendanceMode #scanPanel .stage{height:150px}}
 </style></head><body><main>
-<header><h1>Smart QR Scanner</h1><div class="muted">V3.6 PRO RC2.3 – Smart QR Scanner — الرصد والحضور</div></header>
+<header><h1>Smart QR Scanner</h1><div class="muted">V3.6 PRO RC2.8 – Smart QR Scanner — الرصد والحضور</div></header>
 <section class="panel" id="connection"><h2>جلسة الرصد</h2><p id="connectionText">افتح رابط الرصد من داخل المادة والكويز في النظام التجريبي. بدون رابط يمكنك اختبار الكاميرا فقط.</p><button id="connect" hidden>اتصال بالدفعة</button></section><section class="panel" id="scanPanel"><div class="stage" id="stage" data-state="idle"><video id="video" playsinline webkit-playsinline muted autoplay hidden></video><span id="placeholder">اضغط تشغيل الكاميرا</span><div id="aim" class="aim" hidden></div><span id="stageFlag" class="stageFlag">الكاميرا متوقفة</span></div>
 <p id="status" role="status" aria-live="polite">جارٍ فحص البيئة…</p><div class="zoomBar"><span>تقريب</span><button data-zoom="1" aria-pressed="false">1×</button><button data-zoom="1.5" aria-pressed="true">1.5×</button><button data-zoom="2" aria-pressed="false">2×</button><button data-zoom="3" aria-pressed="false">3×</button></div><div class="actions"><button class="primary" id="start">تشغيل الكاميرا</button><button id="stop" disabled>إيقاف</button></div><details class="cameraOptions" id="cameraOptions"><summary>خيارات الكاميرا والصورة والتشخيص</summary><label>عدسة الكاميرا <select id="cameraSelect"><option value="">الخلفية تلقائيًا</option></select></label><div class="actions"><label class="file">تصوير QR<input id="capture" type="file" accept="image/*" capture="environment"></label><label class="file">اختيار صورة<input id="upload" type="file" accept="image/*"></label></div>
 <img id="photoPreview" alt="الصورة المختارة" hidden>
@@ -629,6 +629,7 @@ function resume(recorded = false) {
   }
   showCameraIfNeeded();
 }
+function rc28PaperQuestions(p){return (p&&batch?.modelQuestions&&Object.prototype.hasOwnProperty.call(batch.modelQuestions,p.model)?batch.modelQuestions[p.model]:batch?.questions)||[];}
 function openPaper(raw) {
   if (saving || !batch) return;
   if (uncertain) {
@@ -671,7 +672,7 @@ function openPaper(raw) {
   active = p;
   paused = true;
   const d = draft.get(p.token);
-  mode = ['Sheet','Quiz'].includes(batch.type) ? 'total' : d?.mode || (p.detail ? 'questions' : 'total');
+  mode = rc28PaperQuestions(p).length ? (d?.mode || (p.detail ? 'questions' : 'total')) : 'total';
   txt('studentName', p.name);
   txt('studentInfo', p.code + ' | سكشن ' + p.section + ' | نموذج ' + p.model);
   txt(
@@ -680,7 +681,7 @@ function openPaper(raw) {
   );
   $('replaceRow').hidden = p.grade === '';
   $('replace').checked = d ? !!d.replace : p.grade !== '';
-  $('questionMode').hidden = ['Sheet','Quiz'].includes(batch.type) || !batch.questions.length;
+  $('questionMode').hidden = !rc28PaperQuestions(p).length;
   $('grading').hidden = false;
   txt('gradeError', '');
   drawGrade();
@@ -785,8 +786,8 @@ function drawGrade() {
   const host = $('gradeControls'),
     d = draft.get(active.token);
   host.replaceChildren();
-  if (mode === 'questions' && batch.questions.length) {
-    batch.questions.forEach((q, i) => {
+  if (mode === 'questions' && rc28PaperQuestions(active).length) {
+    rc28PaperQuestions(active).forEach((q, i) => {
       const l = el('label', q.label + ' / ' + q.max),
         x = el('input');
       x.type = 'text';
@@ -873,10 +874,10 @@ function readEntry() {
         !/^\d+(?:\.\d{1,2})?$/.test(raw) ||
         !Number.isFinite(v) ||
         v < 0 ||
-        v > batch.questions[i].max ||
+        v > rc28PaperQuestions(active)[i].max ||
         Math.abs(v * 100 - Math.round(v * 100)) > 1e-7
       )
-        throw Error('راجع درجة ' + batch.questions[i].label);
+        throw Error('راجع درجة ' + rc28PaperQuestions(active)[i].label);
       return v;
     });
     e.grade = String(Math.round(e.values.reduce((a, v) => a + v, 0) * 100) / 100);
@@ -932,7 +933,7 @@ $('totalMode').onclick = () => {
   }
 };
 $('questionMode').onclick = () => {
-  if (!saving && !['Sheet','Quiz'].includes(batch.type)) {
+  if (!saving && active && rc28PaperQuestions(active).length) {
     mode = 'questions';
     drawGrade();
   }
@@ -1232,20 +1233,20 @@ function v35ReviewDraft() {
         choice = el('select');
       for (const [v, l] of [
         ['total', 'الدرجة النهائية'],
-        ...(!['Sheet','Quiz'].includes(batch.type) && batch.questions.length ? [['questions', 'درجات الأسئلة']] : [])
+        ...(rc28PaperQuestions(p).length ? [['questions', 'درجات الأسئلة']] : [])
       ]) {
         const o = el('option', l);
         o.value = v;
         choice.append(o);
       }
-      choice.value = ['Sheet','Quiz'].includes(batch.type) ? 'total' : e.mode;
+      choice.value = rc28PaperQuestions(p).length ? e.mode : 'total';
       let inputs = [];
       function fieldDraw() {
         fields.replaceChildren();
         inputs = [];
         const specs =
           choice.value === 'questions'
-            ? batch.questions
+            ? rc28PaperQuestions(p)
             : [{ label: 'الدرجة النهائية / ' + batch.max, max: batch.max }];
         specs.forEach((spec, i) => {
           const label = el('label', spec.label + ' '),
@@ -1275,10 +1276,10 @@ function v35ReviewDraft() {
                   !/^\d+(?:\.\d{1,2})?$/.test(raw) ||
                   !Number.isFinite(v) ||
                   v < 0 ||
-                  v > batch.questions[i].max ||
+                  v > rc28PaperQuestions(p)[i].max ||
                   Math.abs(v * 100 - Math.round(v * 100)) > 1e-7
                 )
-                  throw Error('راجع درجة ' + batch.questions[i].label);
+                  throw Error('راجع درجة ' + rc28PaperQuestions(p)[i].label);
                 return v;
               });
               next.grade = String(Math.round(next.values.reduce((a, b) => a + b, 0) * 100) / 100);
