@@ -1,0 +1,197 @@
+<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';connect-src https://kdsyxnvgokwbeqatxrbp.supabase.co;script-src 'unsafe-inline';style-src 'unsafe-inline';img-src data:;base-uri 'none';form-action 'none'"><title>سام | مراجعة انتقال الدرجات</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f8;color:#17364b;font:15px/1.7 Tahoma,Arial}header{background:#123248;color:white;padding:16px 5vw;display:flex;align-items:center;justify-content:space-between}b[dir]{font:700 20px Arial;letter-spacing:1px}main{width:min(94%,1420px);margin:30px auto}h1,h2,p{margin:0 0 8px}h1{font-size:24px}h2{font-size:19px}section,article{border:1px solid #dce5e8;background:white;border-radius:14px;padding:18px;margin:14px 0}.bar,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}nav button{flex:1;min-width:148px;text-align:right;padding:14px;line-height:1.7}button,select,input{font:inherit;padding:7px 12px;min-height:41px;border:1px solid #c9d8df;border-radius:8px;background:white;color:#14354b;max-width:100%}button{cursor:pointer;font-weight:bold}button:hover{border-color:#017f76}.on,button.primary{color:white;background:#076e67;border-color:#076e67}small{font-weight:400;display:block}#upload{max-width:720px;margin:7vh auto;padding:30px}#upload label{display:block;margin:20px 0}input[type=file]{display:block;width:100%;margin-top:5px}#notice{color:#9b3d17}table{border-spacing:0;width:100%;text-align:center;font-variant-numeric:tabular-nums;white-space:nowrap}th,td{padding:8px;border-bottom:1px solid #dde6ea}th{background:#e5eff3;position:sticky;top:0}tr:nth-child(even){background:#f6f9fa}tr:hover{background:#d7f4ed}td button{padding:0;background:none;min-height:auto;border:none;color:#006e69}#wrap{overflow:auto;max-height:68vh}#count{margin:12px 0;color:#426174}.warn{background:#fff0d0;color:#863d05}.gap{margin-inline-start:auto}dialog{border:1px solid #d8e4ea;border-radius:16px;color:inherit;width:min(820px,96%);max-height:88vh;overflow:auto}dialog::backdrop{background:#12324880}details{margin-block:12px}summary{cursor:pointer}#opts label{display:inline-flex;align-items:center;margin-inline-end:12px}#opts input{min-height:0}#printhead{display:none}
+@media print{.auditbox{display:none}body,main,section,#wrap{overflow:visible!important;max-height:none!important;width:100%;background:white;margin:0;padding:0;border:0;color:black}header,nav,.bar,details,#notice,#load,#upload,dialog,#hint,#orig,#count{display:none!important}#printhead{display:block}table{font-size:10pt;white-space:normal;border-collapse:collapse}td,th{padding:3px;border:1px solid #555;position:static;overflow-wrap:anywhere}td button{font:inherit;color:black}tr{break-inside:avoid}thead{display:table-header-group}h1{font-size:15pt}}
+ #sign input{display:block;width:100%;margin-bottom:16px}#sign button{width:100%}#notice{margin-top:14px}</style><style id="paper">@page{size:A4 landscape;margin:10mm}</style>
+<header><b dir="ltr">SAM / 017 RC3</b>SAM-V4-DEV · عرض فقط</header><main>
+<section id="upload" style="max-width:520px;margin:6vh auto;padding:28px"><h1>نظام متابعة الحضور والدرجات</h1><p>تسجيل دخول المدير لعرض بيانات 27 ديسمبر 2026 من Supabase. لا يتم حفظ كلمة المرور داخل التطبيق.</p><form id="sign"><label>بريد حساب سام<input id="mail" type="email" required dir="ltr" autocomplete="username"></label><label>كلمة مرور سام<input id="pass" type="password" required dir="ltr" autocomplete="current-password"></label><button id="load" class="primary">دخول وفتح الكشوف</button></form><p id="notice" role="status"></p></section><div hidden id="app"><div class="bar"><h2 id="stats"></h2><button class="gap" onclick="location.reload()">إغلاق الكشوف</button></div><section class="auditbox"><h2>مطابقة الدرجات بعد النقل</h2><div style="overflow:auto" id="result"></div><p>اضغط المادة ثم اختر «حالات تحتاج مراجعة». البيانات من نسخة 27 ديسمبر 2026 ولا تتزامن تلقائيًا مع جوجل. التعديلات المؤرشفة داخلة في الحساب. تعرض الكشوف الإجمالي المحفوظ، وتظهر نتيجة الفحص منفصلة. المجاميع الجزئية للمراجعة فقط.</p><button id="export17">تنزيل ملخص الفحص دون أسماء أو درجات</button></section><nav id="courses"></nav><section><h1 id="heading"></h1><p id="info"></p><p id="printhead"></p>
+<div class="bar"><select aria-label="الكشف" id="view"></select><select aria-label="السكشن" id="sec"></select><select id="status" aria-label="الحالة"></select><input id="query" type="search" placeholder="اسم الطالب أو الكود"><select id="sort" aria-label="الترتيب"><option value="">ترتيب المصدر</option><option value="code">الكود</option><option value="name">الاسم</option></select><select id="orientation" aria-label="اتجاه الورقة"><option value="landscape">أفقي</option><option value="portrait">رأسي</option></select><button onclick="window.print()" class="primary">طباعة / PDF</button><button id="csv">تصدير CSV</button></div>
+<details><summary>اختيار أعمدة الكشف</summary><div id="opts"></div></details>
+<div class="bar" id="orig"></div><p id="count"></p><div id="wrap"></div><p id="hint">اضغط على كود الطالب لمراجعة حركاته. الخانة الفارغة تعني عدم وجود قيمة في المصدر. «غ» غياب صريح.</p></section></div>
+<dialog id="student"><form method="dialog"><button>إغلاق</button></form><div id="detail"></div></dialog></main>
+<script>const clean=x=>String(x??"").trim();
+const blank=v=>v==null||v==='',n17=v=>blank(v)||v==='غ'?0:Number(v),round17=v=>Math.round((v+Number.EPSILON)*100)/100;
+function checkTotal(cfg,r){
+ const [s,q,a,m,p,b,t]=r.marks;
+ if(r.status==='سبق نجاحه'||t==='سبق نجاحه')return {state:'سبق نجاحه'};
+ const [sw,qw,lw,aw,mw,pw,limit]=[8,9,14,15,10,16,11].map(i=>Number(cfg[i]||0));
+ const active=[[s,sw],[q,qw],[a,lw+aw]].filter(x=>x[1]>0).map(x=>x[0]);
+ const cap=round17(sw+qw+lw+aw),max=round17(cap+mw+pw);
+ if(![sw,qw,lw,aw,mw,pw,limit].every(v=>Number.isFinite(v)&&v>=0)||![s,q,a,m,p,b].every(v=>Number.isFinite(n17(v))))return {state:'قيمة تحتاج مراجعة'};
+ if((blank(a)&&((cfg[28]==='direct'&&aw)||(cfg[29]==='direct'&&lw)))||(blank(s)&&cfg[27]==='direct'&&sw)||(blank(q)&&cfg[30]==='direct'&&qw))return {state:'رصد مباشر ناقص'};
+ const counted=limit>0?Math.min(limit,n17(b)):n17(b);
+ const value=Math.ceil(Math.max(0,Math.min(cap,round17(active.reduce((sum,x)=>sum+n17(x),0)+counted))));
+ const base=active.length&&active.every(x=>x==='غ')&&!value?'غ':active.length&&active.every(blank)&&!value?'':value;
+ function aggregate(parts,raw,ceiling){
+ let x=Math.ceil(Math.max(0,Math.min(ceiling,round17(raw))));
+ return x||parts.some(v=>!blank(v)&&v!=='غ')?x:parts.length&&parts.every(v=>v==='غ')?'غ':''
+ }
+ const parts=cap?[base]:[],pr=pw?Math.ceil(n17(p)):0,mid=mw?n17(m):0;
+ const plus=aggregate(mw?[...parts,m]:parts,value+mid,cap+mw);
+ if(pw)parts.push(p);
+ const rem=aggregate(parts,value+pr,cap+pw);
+ if(mw)parts.push(m);
+ const total=aggregate(parts,value+pr+mid,max);
+ const state=blank(t)?'إجمالي فارغ':String(t)!==String(total)?'فرق في الإجمالي':r.base!==undefined&&String(r.base)!==String(base)?'فرق في باقي الأعمال':'مطابق';
+ return {base,counted,cap,plus,rem,total,state}
+}
+function audit17(d){
+ for(const course of d.courses)for(const r of course.rows)r.test=checkTotal(course.cfg,r);
+ return d.courses.map(k=>{
+ const rows=k.rows,counts=Object.create(null);for(let r of rows)counts[r.test.state]=(counts[r.test.state]||0)+1;
+ return {course:k.id,records:rows.length,attendance:k.attendance.length,evaluations:k.grades.length,archive:k.digest??null,counts}
+ })
+}
+function rawAudit(c){
+ const cfg=c.cfg,by=new Map(c.rows.map(r=>[r.code,r])),sets=[new Set(),new Set()];
+ for(const r of c.rows){r.sessions=c.attendance.filter(x=>clean(x[6])===r.code);r.raw=new Map();r.delta=[];r.expected=[]}
+ for(const x of c.grades){
+ const r=by.get(clean(x[4])),k=x[6],v=x[8],i=+x[7];
+ if(!r||blank(v)||r.test.state==='سبق نجاحه')continue;
+ const j=['Sheet','Quiz'].indexOf(k);
+ if(j>=0&&i>=1&&i<=+cfg[12+j]&&!String(cfg[17+j]||'').split(/\D+/).map(Number).includes(i))sets[j].add(i);
+ const key=j>=0?k+i:k;
+ r.raw.set(key,k==='Bonus'?(r.raw.get(key)||0)+Number(v):v)
+ }
+ for(let r of c.rows){
+ if(r.test.state==='سبق نجاحه')continue;
+ const get=k=>r.raw.get(k)??'';
+ function compare(i,label,v){
+ r.expected[i]=v;
+ if(String(v)!==String(r.marks[i]??''))r.delta.push(label)
+ }
+ for(let j=0;j<2;j++){
+ const w=+cfg[8+j],k=j?'Quiz':'Sheet',a=[...sets[j]].map(i=>get(k+i)),nums=a.map(n17);
+ if(!w)continue;
+ const value=cfg[j?30:27]==='direct'?get('Direct'+k):a.length&&a.every(x=>x==='غ')?'غ':Math.ceil((j&&cfg[24]==='highest'?Math.max(0,...nums):nums.reduce((n,x)=>n+x,0)/(a.length||1))/10*w-1e-10)||0;
+ r.before??=[];r.before[j]=value;compare(j,j?'الكويزات':'الشيتات',r.adjust?.[j?"quizWeighted":"sheetWeighted"]??value)
+ }
+ const m=get('Midterm'),p=get('PracticalOral'),v=Math.round(n17(m)*cfg[10]/(+cfg[22]||+cfg[10]||1)*1e10)/1e10;
+ if(+cfg[10])compare(3,'الميدترم',m==='غ'||blank(m)?m:cfg[23]==='nearest'?Math.round(v):Math.ceil(v));
+ if(+cfg[16])compare(4,'العملي',p==='غ'||blank(p)?p:Math.ceil(p));
+ compare(5,'البونص',round17(+get('Bonus')))
+ const att=[0,1].map(j=>{
+ const w=+cfg[14+j],limit=+cfg[20+j],rows=r.sessions.filter(x=>+x[3]>=(+r.week||1)&&(x[4]==='محاضرة')===!j);
+ if(!w)return null;
+ if(cfg[j?28:29]==='direct')return get(j?'DirectSection':'DirectLecture');
+ const away=rows.filter(x=>['غائب','بعذر'].includes(x[8])).length,present=rows.filter(x=>['حاضر','متأخر'].includes(x[8])).length;
+ return !rows.length?'':away===rows.length?'غ':Math.ceil(Math.max(0,w*(limit>0?1-away/limit:present/rows.length))-1e-10)||0
+ });
+ const joinAtt=a=>{let z=a.filter(x=>x!==null);return z.length&&z.every(x=>x==='غ')?'غ':z.some(blank)?'':z.reduce((s,v)=>s+n17(v),0)};
+ r.beforeAtt=joinAtt(att);
+ if(+cfg[14]||+cfg[15])compare(2,'الحضور',joinAtt([r.adjust?.lectureScore??att[0],r.adjust?.sectionScore??att[1]]));
+ }
+}
+const adjusted=r=>Object.keys(r.adjust||{}).length>0;
+const needsReview=r=>r.delta.length||!['مطابق','سبق نجاحه'].includes(r.test.state);
+function summarize(d){
+ const report=audit17(d);
+ d.courses.forEach((k,i)=>{
+ rawAudit(k);
+ Object.assign(report[i],{componentDifferences:k.rows.filter(r=>r.delta.length).length,approvedAdjustments:k.rows.filter(adjusted).length,review:k.rows.filter(needsReview).length});
+ });
+ $('result').innerHTML=table(['المادة','القيد','مطابقة الإجمالي','سبق نجاحه','تعديلات مؤرشفة','فروق المكونات','للمراجعة'],report.map(x=>[x.course,x.records,x.counts['مطابق']||0,x.counts['سبق نجاحه']||0,x.approvedAdjustments,x.componentDifferences,x.review]),false);
+ $('export17').onclick=()=>download(new Blob([JSON.stringify({version:'017 RC3',source:d.source,report},null,2)],{type:'application/json'}),'SAM-017-RC3-check.json');
+}
+
+const $=id=>document.getElementById(id),esc=x=>String(x??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const opt=(v,t)=>'<option value="'+esc(v)+'">'+esc(t)+'</option>',sum=(a,k)=>a.reduce((n,r)=>n+r[k].length,0);
+const views={all:'الكشف المجمع',issues:'حالات تحتاج مراجعة',audit:'مطابقة الإجماليات',overrides:'تعديلات المتعثرين المؤرشفة',split:'المجمع المقسم',base:'باقي أعمال السنة',plus:'باقي الأعمال مع الميد',rem:'دون الميد مع العملي',short:'النهائي المختصر',public:'الإعلان بالأكواد',sheet:'الشيتات',quiz:'الكويزات',mid:'الميدترم',pr:'العملي والشفوي',bonus:'البونص والخصم',lecture:'حضور المحاضرات',section:'حضور السكاشن',direct:'الرصد المباشر',missing:'الإجمالي غير المرصود'};
+let visibleRows=[];let data,c,tableData,cols,hide=new Set();
+const host='https://kdsyxnvgokwbeqatxrbp.supabase.co',apikey='sb_publishable_U8GKiY9-UdCyvnpuK6ZgiA_M2Js-B-a';
+async function call3(path,body,access){
+ const res=await fetch(host+path,{method:'POST',headers:{apikey,'Content-Type':'application/json',...(access?{Authorization:'Bearer '+access}:{})},body:JSON.stringify(body),cache:'no-store',credentials:'omit',redirect:'error',signal:AbortSignal.timeout(45000)});
+ if(!res.ok)throw Error(res.status===429?'طلبات كثيرة، انتظر قليلًا ثم أعد المحاولة.':access?'تعذر تحميل المادة. تأكد من صلاحية مدير النظام.':'تعذر الدخول. استخدم بريد وكلمة مرور حساب سام على Supabase.');
+ return res.json()
+}
+async function fetchCourse(code,token){
+ const {payload,sha}=await call3('/rest/v1/rpc/sam_rc3_read',{course_code:code},token);
+ const bytes=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(payload));
+ if(Array.from(new Uint8Array(bytes),x=>x.toString(16).padStart(2,'0')).join('')!==sha)throw Error('تعذر التحقق من نسخة المادة');
+ const k=JSON.parse(payload);if(k.id!==code)throw Error('اختلف كود المادة');return k
+}
+$('sign').onsubmit=async e=>{
+ e.preventDefault();let btn=$('load');if(btn.disabled)return;btn.disabled=true;
+ const message=t=>$('notice').textContent=t;let token;
+ try{
+ message('جارٍ التحقق من الحساب…');
+ const auth=await call3('/auth/v1/token?grant_type=password',{email:$('mail').value.trim(),password:$('pass').value});$('pass').value='';
+ token=auth.access_token;if(!token)throw Error('تعذر الدخول');
+ const courses=[];for(const code of ['CVE4130','CVE401','CVE3120','CVE421','CVE312']){
+ message('تحميل '+code+' من قاعدة البيانات…');courses.push(await fetchCourse(code,token))
+ }
+ if(!courses.every(k=>k.source===courses[0].source))throw Error('نسخ المواد غير متزامنة');
+ data={courses,source:courses[0].source};summarize(data);
+ $('stats').textContent=courses.length+' مواد · '+sum(courses,'rows')+' تسجيلًا · '+sum(courses,'attendance')+' سجل حضور · '+sum(courses,'grades')+' سجل تقييم وبونص';
+ choose(0);$('app').hidden=false;$('upload').hidden=true;
+ }catch(e){message(e.name==='TypeError'||e.name==='TimeoutError'?'تعذر الاتصال. تأكد من الإنترنت وافتح الملف بمتصفح حديث.':e.message)}
+ finally{btn.disabled=false;$('pass').value='';if(token)try{await fetch(host+'/auth/v1/logout?scope=local',{method:'POST',headers:{apikey,Authorization:'Bearer '+token},redirect:'error'})}catch{}}
+}
+function choose(i){
+ c=data.courses[i];$('courses').innerHTML=data.courses.map((v,j)=>'<button class="'+(j===i?'on':'')+'" onclick="choose('+j+')"><b dir="ltr">'+esc(v.id)+'</b><small>'+(v.arch?'أرشيف معتمد':'نشطة')+' · '+v.rows.length+' طالبًا</small></button>').join('');
+ $('heading').textContent=c.id+' · '+c.title;$('info').textContent=[c.org,c.year,c.term,c.arch?'اعتماد نهائي مطابق':'نسخة جوجل المنقولة إلى Supabase'].join(' | ');
+ $('query').value='';$('view').innerHTML=Object.entries(views).filter(([k])=>(k!=='overrides'||c.arch)&&(k!=='rem'||+c.cfg[16]>0)).map(([k,v])=>opt(k,v)).join('');
+ for(let k of ['sec','status'])$(k).innerHTML=opt('',k==='sec'?'كل السكاشن':'كل الحالات')+[...new Set(c.rows.map(r=>r[k]||'غير محدد'))].map(x=>opt(x,k==='sec'?'سكشن '+x:x)).join('');
+ reset()
+}
+function download(blob,n){let link=document.createElement('a');link.href=URL.createObjectURL(blob);link.download=n;link.click();setTimeout(()=>URL.revokeObjectURL(link.href),15000)}
+function reset(){hide.clear();draw(true)}
+function draw(rebuild=false){
+ const v=$('view').value,anon=v==='public',q=$('query').value.trim().toLowerCase(),order=$('sort').value;
+ $('query').placeholder=anon?'الكود فقط':'الاسم أو الكود';
+ let records=c.rows.filter(r=>(!$('sec').value||(r.sec||'غير محدد')===$('sec').value)&&(!$('status').value||(r.status||'غير محدد')===$('status').value)&&(!q||(anon?r.code:r.code+' '+r.name).toLowerCase().includes(q))&&(v!=='missing'||(r.marks[6]??'')===''));
+ if(order)records.sort((a,b)=>clean(a[order]).localeCompare(clean(b[order]),'ar',{numeric:true}));
+ const base=anon?['الكود']:['الكود','الاسم','السكشن','الحالة'];
+ let heads=['الشيتات','الكويزات','الحضور','الميدترم','العملي','البونص / الخصم','الإجمالي'],values=r=>r.marks;
+ if(!c.rows.some(r=>Number(r.marks[5]))){heads.splice(5,1);values=r=>r.marks.filter((_,i)=>i!==5)}
+ if(anon){heads=['الإجمالي'];values=r=>[r.marks[6]]}
+ if(v==='short'){heads=['باقي الأعمال','الميدترم','العملي','الإجمالي'];values=r=>[r.base??r.test.base,r.marks[3],r.marks[4],r.marks[6]]}
+ const kind={sheet:'Sheet',quiz:'Quiz',mid:'Midterm',pr:'PracticalOral',bonus:'Bonus'}[v];
+ if(kind||v==='direct'||['lecture','section'].includes(v)){
+ const att=v==='lecture'||v==='section',src=att?c.attendance.filter(x=>x[4]===(v==='lecture'?'محاضرة':'سكشن')):c.grades.filter(x=>v==='direct'?clean(x[6]).startsWith('Direct'):x[6]===kind);
+ const map=new Map(),labels=new Set();
+ for(const x of src){const key=clean(x[att?6:4]),label=att?'أسبوع '+x[3]:v==='direct'?({DirectSection:'السكشن',DirectSheet:'الشيت'}[x[6]]||x[6]):kind==='Bonus'?'الحركات':'تقييم '+x[7];
+ labels.add(label);if(!map.has(key))map.set(key,new Map());let m=map.get(key);if(!m.has(label))m.set(label,[]);m.get(label).push(x[8]??'')}
+ const fields=[...labels].sort((a,b)=>a.localeCompare(b,'ar',{numeric:true}));heads=fields.slice();if(kind==='Bonus')heads.push('الرصيد');
+ values=r=>[...fields.map(l=>(map.get(r.code)?.get(l)||[]).join('، ')),...(kind==='Bonus'?[r.marks[5]]:[])];
+ if(!heads.length)records=[]
+ }
+ if(v==='audit'||v==='issues'){
+ if(v==='issues')records=records.filter(needsReview);
+ heads=['الحالة الحسابية','فروق المكونات','باقي الأعمال المحسوب','الميد','العملي','الإجمالي المحفوظ','نتيجة الفحص'];
+ values=r=>[r.test.state,r.delta.join('، ')||(r.test.state==='سبق نجاحه'?'—':'مطابقة'),r.test.base,r.marks[3],r.marks[4],r.marks[6],r.test.total]
+ }
+ if(v==='overrides'){
+ records=records.filter(adjusted);
+ heads=['الشيتات قبل','بعد','الكويزات قبل','بعد','الحضور قبل','بعد','الإجمالي المحفوظ'];
+ values=r=>[r.before?.[0],r.marks[0],r.before?.[1],r.marks[1],r.beforeAtt,r.marks[2],r.marks[6]]
+ }
+ if(['base','plus','rem','split'].includes(v)){
+ const hasBonus=c.rows.some(r=>Number(r.marks[5]));
+ heads=['الشيتات','الكويزات','الحضور',...(hasBonus?['البونص المحتسب']:[]),'باقي الأعمال'];
+ if(v==='plus')heads.push('الميد','الإجمالي دون العملي');
+ if(v==='rem')heads.push('العملي','الإجمالي دون الميد');
+ if(v==='split')heads.push('الميد','العملي','الإجمالي المحفوظ');
+ values=r=>[...r.marks.slice(0,3),...(hasBonus?[r.test.counted]:[]),r.base??r.test.base,...(v==='plus'?[r.marks[3],r.test.plus]:v==='rem'?[r.marks[4],r.test.rem]:v==='split'?[r.marks[3],r.marks[4],r.marks[6]]:[])]
+ }
+ const all=[...base,...heads];if(rebuild)$('opts').innerHTML=all.map((h,i)=>'<label><input type=checkbox checked '+(!i?'disabled':'')+' onchange="if(this.checked)hide.delete('+i+');else hide.add('+i+');draw()">'+esc(h)+'</label>').join('');
+ const visible=a=>a.filter((_,i)=>!hide.has(i));cols=visible(all);
+ visibleRows=records;tableData=records.map(r=>visible([...(anon?[r.code]:[r.code,r.name,r.sec,r.status]),...values(r)]));
+ $('count').textContent='المعروض '+records.length+' من '+c.rows.length+' · '+views[v];if(v==='bonus'){
+ let amounts=records.map(r=>+r.marks[5]).filter(Number.isFinite);
+ $('count').textContent+=' · رصيد موجب '+amounts.filter(x=>x>0).length+' · صافي الأرصدة '+round17(amounts.reduce((a,x)=>a+x,0))
+ }
+ $('printhead').textContent=$('count').textContent;
+ $('wrap').innerHTML=records.length?table(cols,tableData,!anon):'لا توجد سجلات لهذا الاختيار';
+}
+function table(h,rs,click){return '<table><thead><tr>'+h.map(k=>'<th>'+esc(k)+'</th>').join('')+'</tr></thead><tbody>'+rs.map((r,j)=>'<tr>'+r.map((x,i)=>'<td class="'+(x==null?'warn':'')+'">'+(click&&['البونص / الخصم','الرصيد'].includes(h[i])&&Number.isFinite(+x)&&!blank(x)?'<button style="color:'+(+x>0?'#08754c':+x<0?'#b22222':'inherit')+'" onclick="bonus17('+j+')">'+esc(x)+'</button>':click&&i===0?'<button onclick="details17(this.textContent)">'+esc(x)+'</button>':esc(x))+'</td>').join('')+'</tr>').join('')+'</tbody></table>'}
+function bonus17(j){
+ const r=visibleRows[j],a=c.grades.filter(x=>x[6]==='Bonus'&&clean(x[4])===r.code);
+ $('detail').innerHTML='<h2>'+esc(r.name)+' · '+esc(r.code)+'</h2><p>الرصيد '+esc(r.marks[5])+' · بعد حد البونص '+esc(r.test.counted??'—')+' · عدد الحركات '+a.length+'</p>'+(a.length?table(['رقم الحركة','الأسبوع','القيمة','الملاحظات'],a.map(x=>[x[7],x[11]||x[12],x[8],x[10]]),false):'لا توجد حركات مسجلة');
+ $('student').showModal()
+}
+function details17(id){let r=c.rows.find(x=>x.code===id);$('detail').innerHTML='<h2>'+esc(r.name)+' · '+esc(id)+'</h2><p>الإجمالي '+esc(r.marks[6]??'غير مرصود')+'</p>'+table(['التقييم','الرقم','الدرجة','النهاية','الأصل المحفوظ','قبل الزيادة','بعد الزيادة','ملاحظات'],c.grades.filter(x=>clean(x[4])===id).map(x=>[x[6],x[7],x[8],x[9],x[13],x[15],x[16],x[10]]))+'<h3>مطابقة المكونات · '+esc(r.test.state)+'</h3>'+table(['المكون','المحفوظ','من السجلات بعد التعديلات'],['شيتات','كويزات','حضور','ميد','عملي','بونص'].map((x,i)=>[x,r.marks[i],r.expected[i]]))+'<h3>الحضور</h3>'+table(['الأسبوع','اللقاء','الحالة','ملاحظات'],c.attendance.filter(x=>clean(x[6])===id).map(x=>[x[3],x[4],x[8],x[9]]));$('student').showModal()}
+$('view').onchange=()=>{$('query').value='';reset()};for(let k of ['sort','sec','status','query'])$(k).oninput=()=>draw();
+$('orientation').onchange=()=>$('paper').textContent='@page{size:A4 '+$('orientation').value+';margin:10mm}';
+$('csv').onclick=()=>{if(!tableData.length)return;const cell=x=>{let s=String(x??'');if(typeof x==='string'&&/^\s*[=+@-]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"'};download(new Blob(['\ufeff'+[cols,...tableData].map(r=>r.map(cell).join(',')).join('\r\n')],{type:'text/csv;charset=utf-8'}),c.id+'-'+$('view').value+'.csv')};
+</script></html>
