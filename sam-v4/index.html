@@ -13105,10 +13105,10 @@ async function home(where='home'){grid15=null;closeMenu();$('sub13').innerHTML='
  document.querySelectorAll('aside [data-tab]').forEach(b=>b.classList.toggle('selected',b.dataset.tab===where));
  if(where==='catalog')return libraryView();if(where==='home'){if(!catalog.some(x=>x.term===tid))tid='';return shelf13()}
  if(where==='profile'){main.innerHTML='<h1>حسابي</h1><div class=panel>'+esc(userMail)+'<p>تسجيل الدخول بحساب نظام التقييم</p>'+btn('خروج','logout()')+'</div>';return}
- if(where==='scopes'){main.innerHTML='<h1>صلاحياتي</h1>'+catalog.map((c,i)=>`<div class=panel><b>${esc(c.code+' · '+c.title)}</b><p>${esc(c.org)} · ${c.admin?'مدير':'معيد · حسب صلاحيات السكشن'}</p>${btn(c.admin?'إدارة الصلاحيات':'فتح المادة',"openCourse("+i+",'"+(c.admin?'staff':'section')+"')")}</div>`).join('');return}
+ if(where==='scopes'){main.innerHTML='<h1>صلاحياتي</h1>'+catalog.map((c,i)=>`<div class=panel><b>${esc(c.code+' · '+c.title)}</b><p>${esc(c.org)} · ${c.admin?'مدير':'معيد · حسب صلاحيات السكشن'}</p>${btn(archiveSAM(c)?'🔒 عرض الأرشيف':c.admin?'إدارة الصلاحيات':'فتح المادة',"openCourse("+i+",'"+(c.admin?'staff':'section')+"')")}</div>`).join('');return}
  main.innerHTML='<h1>الرئيسية</h1><div class=panel><h2>'+groups.length+' جهات تعليمية · '+catalog.length+' مواد · '+catalog.reduce((a,c)=>a+c.count,0)+' تسجيل</h2>'+btn('المواد والفصول الدراسية',"jump('catalog')",true)+'</div>'+items(catalog)
 }
-function items(ls){return '<div class=panel><h2>مواد الفصل الدراسي</h2>'+(ls.length?ls.map(c=>`<div class=entry><span class=pill>${esc(c.code)}</span><h3>${esc(c.title)}</h3><small>${esc(c.org+' · '+c.cohort)} · ${c.weeks} أسبوع · أعمال السنة من ${c.cap} · حد البونص ${c.limit} · ${c.count} تسجيل</small><div class=row>${btn('فتح المادة','openCourse('+catalog.indexOf(c)+')',true)}${c.admin?btn('إعدادات المادة',"openCourse("+catalog.indexOf(c)+",'settings')"):''}</div></div>`).join(''):'لا توجد مواد لهذا الاختيار.')+'</div>'}
+function items(ls){return '<div class=panel><h2>مواد الفصل الدراسي</h2>'+(ls.length?ls.map(c=>`<div class=entry><span class=pill>${esc(c.code)}</span><h3>${esc(c.title)}</h3><small>${esc(c.org+' · '+c.cohort)} · ${c.weeks} أسبوع · أعمال السنة من ${c.cap} · حد البونص ${c.limit} · ${c.count} تسجيل</small><div class=row>${btn(archiveSAM(c)?'🔒 مؤرشفة · عرض وطباعة فقط':'فتح المادة','openCourse('+catalog.indexOf(c)+')',true)}${c.admin&&!archiveSAM(c)?btn('إعدادات المادة',"openCourse("+catalog.indexOf(c)+",'settings')"):''}</div></div>`).join(''):'لا توجد مواد لهذا الاختيار.')+'</div>'}
 function libraryView(){
  if(!groups.some(g=>g.oid===oid))oid='';
  let g=groups.find(c=>c.oid===oid),ls=catalog.filter(c=>!oid||c.oid===oid);
@@ -13146,6 +13146,7 @@ function analysisPage(){
  $('report').innerHTML=table(['البند','قيم رقمية','غير مكتمل','أقل قيمة','أعلى قيمة','المتوسط'],h.map((title,i)=>{let a=people.map(s=>d.totals[s.id][i]).filter(Number.isFinite);return [title,a.length,people.length-a.length,...(a.length?[Math.min(...a),Math.max(...a),(a.reduce((x,y)=>x+y,0)/a.length).toFixed(2)]:['—','—','—'])]}))
 }
 function logout(){if(guard()){queue15=[];draft={};main.innerHTML='';api.auth.signOut({scope:'local'}).finally(()=>location.reload())}}
+function archiveSAM(c){return !!c&&['b408e989-8091-783e-79b8-805b18f299f8','4b69d3f9-ade5-7dad-92a6-0e12fdd7f305','8f5cb562-dcf4-a4f5-6145-35f7e8778dfd'].includes(String(c.id))}
 function importedSAM(c){return c&&['CVE3120','CVE401','CVE421','CVE312','CVE4130'].includes(c.code)}
 function openSAMReport(v){
  const f=$('samReport');if(!f)return;
@@ -13160,7 +13161,7 @@ function openSAMCourse(k){
  const a=JSON.parse(res.payload);
  if(hash!==res.sha||a.id!==k.code)throw Error('لم تتطابق بيانات المادة.');
  reset13();course=d=null;scope=null;cache={};
- $('tools').innerHTML='<small>عرض فقط</small><button onclick="home()">موادي الدراسية</button>';
+ $('tools').innerHTML='<small>'+(a.arch?'🔒 مؤرشفة ومعتمدة · عرض وطباعة فقط':'عرض فقط')+'</small><button onclick="home()">موادي الدراسية</button>';
  main.innerHTML='';
  const frame=document.createElement('iframe');
  frame.title='كشوف المادة';frame.id='samReport';frame.style.cssText='display:block;width:100%;height:calc(100dvh - 106px);min-height:490px;border:0';
@@ -13181,7 +13182,7 @@ function openSAMCourse(k){
  })
 }
 
-function openCourse(i,target='hub',chosen=null){if(target==='hub'&&catalog[i]?.admin&&importedSAM(catalog[i]))return openSAMCourse(catalog[i]);work(async()=>{let c=catalog[i],chosenSec=c.admin?null:chosen||Object.keys(c.scopes||{})[0],data=await rpc({op:'get',f:c.id,scope:chosenSec});scope=chosenSec;course=c;aid=paperSec='';batchRows={};imported=false;d=data;cache={};draft={};section=filter=key='';reset13();tab=d.admin?target:'hub';stage13=tab==='hub'?'home':'page';render()})}
+function openCourse(i,target='hub',chosen=null){if(archiveSAM(catalog[i])){if(!catalog[i].admin)return msg('المادة مؤرشفة ومقفلة. الكشوف متاحة للمدير فقط.');return openSAMCourse(catalog[i])}if(target==='hub'&&catalog[i]?.admin&&importedSAM(catalog[i]))return openSAMCourse(catalog[i]);work(async()=>{let c=catalog[i],chosenSec=c.admin?null:chosen||Object.keys(c.scopes||{})[0],data=await rpc({op:'get',f:c.id,scope:chosenSec});scope=chosenSec;course=c;aid=paperSec='';batchRows={};imported=false;d=data;cache={};draft={};section=filter=key='';reset13();tab=d.admin?target:'hub';stage13=tab==='hub'?'home':'page';render()})}
 async function reload(){grid15=null;d=await rpc({op:'get',f:course.id});batchRows={};imported=false;course.title=d.info.title;course.org=d.info.institution;course.cap=d.cap;course.limit=d.limit;draft={};editing=false;render()}
 function save(payload,ask){if(ask&&!confirm(ask))return;work(async()=>{let x=await rpc({...payload,f:course.id,rev:d.rev});draft={};editing=false;batchRows={};imported=false;if(['new','meeting'].includes(payload.op)){key=x.id;stage13='entry';filter='';missing13=false}if(payload.op==='delete')stage13='choose';notice13=payload.op==='approve'?'تم الاعتماد':payload.op==='reopen'?'تم فتح التعديل':'تم الحفظ بنجاح';main.innerHTML='تم الحفظ. جارٍ تحديث المادة…';try{await reload();if(['new','meeting','reopen'].includes(payload.op)&&current()&&!current().locked){editing=true;render()}}catch(e){throw Error('تم الحفظ. حدّث المادة قبل المتابعة. '+e.message)}})}
 function go(t){launch(t)}
@@ -13538,7 +13539,7 @@ const groups13=[['lecture','الحضور والغياب',['lecture','section','e
 function can13(t){return d.admin?(t!=='direct'||d.cfg?.[27]==='direct'||d.cfg[28]==='direct')&&(t!=='assignment'||d.cfg[27]!=='direct'):allowTab(t)}
 function closeMenu(){document.body.classList.remove('menu13')}
 function reset13(){grid15=null;draft={};batchRows={};editing=imported=wide13=missing13=false;section=filter=key='';notice13='';msg('');closeMenu();scrollTo(0,0)}
-function launch(t,id='',mode=''){
+function launch(t,id='',mode=''){if(archiveSAM(course))return msg('المادة مؤرشفة ومقفلة.');
  if(!guard())return;reset13();tab=t;
  if(!can13(t)&&t!=='hub')tab='hub';
  stage13=tab==='hub'?'home':(att()||marks())?(id?'entry':'choose'):'page';
@@ -13554,7 +13555,7 @@ function shelf13(){
 }
 function filterCourses(){
  let q=norm(val('courseSearch'));
- $('list13').innerHTML=catalog.map((c,i)=>{if((oid&&c.oid!==oid)||(tid&&c.term!==tid)||!norm(c.title+c.code+c.org).includes(q))return '';return `<button class="course13 palette${i%4}" onclick="openCourse(${i})"><div class=between13><i>${glyph('book')}</i><bdi>${esc(c.code)}</bdi></div><h2>${esc(c.title)}</h2><span>${esc(c.org)}</span><small>${esc(c.term)}</small><div class=between13><small>${esc(c.cohort)} · ${c.count} طالب</small><strong>فتح المادة ${glyph('arrow')}</strong></div></button>`}).join('')||'<p>لا توجد مواد مطابقة لهذا الاختيار.</p>'
+ $('list13').innerHTML=catalog.map((c,i)=>{if((oid&&c.oid!==oid)||(tid&&c.term!==tid)||!norm(c.title+c.code+c.org).includes(q))return '';return `<button class="course13 palette${i%4}" onclick="openCourse(${i})"><div class=between13><i>${glyph('book')}</i><bdi>${esc(c.code)}</bdi></div><h2>${esc(c.title)}</h2><span>${esc(c.org)}</span><small>${esc(c.term)}</small><div class=between13><small>${esc(c.cohort)} · ${c.count} طالب</small><strong>${archiveSAM(c)?'🔒 مؤرشفة · عرض وطباعة':'فتح المادة'} ${glyph('arrow')}</strong></div></button>`}).join('')||'<p>لا توجد مواد مطابقة لهذا الاختيار.</p>'
 }
 function resumeKey(){return 'last13-'+userMail+'-'+course.id+'-'+scope}
 function workspace13(){
