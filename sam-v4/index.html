@@ -13092,7 +13092,38 @@ let {data,error}=await api.rpc(let15?'sam15':'sam11',request);
 if(read&&error&&['PGRST202','42883'].includes(error.code)){fallback15=true;({data,error}=await api.rpc('sam11',request));}
 if(read&&!error&&data){data.ready15=!fallback15&&Object.hasOwn(data,'options15');data.options15??={}}if(error)throw Error(err15(error));if(p.op==='get'&&data){for(let k of ['students','meetings','grades','papers'])data[k]??=[];data.sections??={};data.totals??={}}return data}
 async function work(fn){if(busy)return;busy=true;main.inert=true;$('tools').inert=true;msg('جارٍ الاتصال…');try{await fn();msg('')}catch(e){msg(({edit_denied:'لا تملك صلاحية تغيير الدرجة السابقة.',protected:'الرصد مرتبط بأوراق أو زيادات محمية.',whole_course:'هذا الإجراء يتطلب مدير المادة.',spec:'راجع درجات الأسئلة والمجموع.',existing:'فيه رصد مرتبط بالنهاية أو عدد التقييمات. لم تُحفظ التغييرات.',course_code:'اختر كودًا جديدًا للمادة وراجع الفصل.',settings:'راجع إعدادات الدرجات والأعداد.',profile:'راجع اسم المادة والجهة والشعار.',stale:'حصل تعديل أحدث. انسخ تعديلاتك ثم حدّث المادة.',duplicate:'موجود بالفعل.',locked:'التقييم معتمد. افتح التعديل أولًا.',incomplete:'كمّل حالات الحضور قبل الاعتماد.',empty:'لا يوجد رصد للاعتماد.',forbidden:'الصلاحية غير متاحة.',limit:'الرقم خارج إعدادات المادة.',raise:'تأكد من الدرجة الأصلية والنهاية العظمى.',score:'راجع الدرجة ونوعها.'})[e.message]||e.message)}finally{busy=false;main.inert=false;$('tools').inert=false}}
-function login(){access13();main.querySelector('form').insertAdjacentHTML('beforeend','<p><a href=student.html>الانتقال إلى بوابة الطالب</a></p>');main.querySelector('form').onsubmit=e=>{e.preventDefault();work(async()=>{let {error}=await api.auth.signInWithPassword({email:$('email').value.trim(),password:$('pw').value});$('pw').value='';if(error)throw error;userMail=$('email').value;await home()})}}
+function login(){access13();main.querySelector('form').insertAdjacentHTML('beforeend','<p><a href=student.html>الانتقال إلى بوابة الطالب</a></p>');main.querySelector('form').onsubmit=e=>{e.preventDefault();work(async()=>{let {error}=await api.auth.signInWithPassword({email:$('email').value.trim(),password:$('pw').value});$('pw').value='';if(error)throw error;userMail=$('email').value;await secureHome8()})}}
+async function secureHome8(){
+ const mfa=api.auth.mfa;
+ const checked=await mfa.getAuthenticatorAssuranceLevel();
+ if(checked.error||!checked.data?.currentLevel)throw Error('تعذر التحقق من الجلسة. سجّل الدخول من جديد.');
+ if(checked.data.currentLevel==='aal2'||checked.data.nextLevel!=='aal2')return home();
+ const result=await mfa.listFactors();
+ if(result.error||!result.data?.totp?.length)throw Error('تعذر تحميل وسائل التحقق. سجّل الدخول مرة أخرى.');
+ const factors=result.data.totp;
+ document.body.classList.remove('in');
+ access13();
+ const form=main.querySelector('form');
+ form.innerHTML=brand13()+'<small>بوابة هيئة التدريس</small><h1>التحقق بخطوتين</h1><p>افتح تطبيق المصادقة وأدخل الرمز الحالي للحساب المختار.</p><label for="samFactor8">وسيلة التحقق</label><select style="width:100%;padding:12px;font-size:16px" id="samFactor8"></select><label for="samOtp8">رمز التحقق المكوّن من 6 أرقام</label><input id="samOtp8" type="text" inputmode="numeric" dir="ltr" autocomplete="one-time-code" required maxlength="6" style="text-align:center;letter-spacing:.4em;font-size:22px"><p id="samNotice8" role="alert" style="color:#9a321d"></p><button class="on" type="submit">تحقق وافتح المواد</button><button type="button" id="samExit8" style="background:white;color:#104664">العودة لتسجيل الدخول</button>';
+ const select=$('samFactor8'),input=$('samOtp8'),notice=$('samNotice8');
+ factors.forEach((f,i)=>select.add(new Option((i+1)+' · '+(f.friendly_name||'تطبيق المصادقة')+(f.created_at?' · '+new Date(f.created_at).toLocaleDateString('ar-EG'):''),String(i))));
+ select.onchange=()=>{input.value='';notice.textContent='';input.focus()};
+ $('samExit8').onclick=logout;
+ form.onsubmit=e=>{e.preventDefault();if(busy)return;
+ const code=input.value.trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d));
+ if(!/^[0-9]{6}$/.test(code)){notice.textContent='اكتب الأرقام الستة كاملة.';return}
+ const factorId=factors[Number(select.value)].id;
+ input.value='';notice.textContent='';
+ work(async()=>{
+ const verified=await mfa.challengeAndVerify({factorId,code});
+ if(verified.error){notice.textContent=verified.error.status===429?'محاولات كثيرة. انتظر قليلًا قبل المحاولة مجددًا.':'تعذر تأكيد الرمز. تأكد من اختيار وسيلة التحقق المطابقة وجرب رمزًا جديدًا.';return}
+ const current=await mfa.getAuthenticatorAssuranceLevel();
+ if(current.error||current.data?.currentLevel!=='aal2'){notice.textContent='لم يكتمل التحقق. أعد تسجيل الدخول.';return}
+ await home()
+ })};
+ requestAnimationFrame(()=>input.focus())
+}
+
 let groups=[],terms=[],oid='',tid='',userMail='',logoChange=null;
 const input=(id,txt,v='',type='text')=>`<label>${esc(txt)}<input id="${id}" type="${type}" value="${esc(v)}"></label>`;
 const val=id=>$(id).value.trim();
@@ -13168,7 +13199,7 @@ if(location.hash==='#print-sample')window.addEventListener('load',sampleReportSA
 
 function SAMhome6(){
  const frame=document.createElement('iframe');frame.title='نظام متابعة الحضور والدرجات';frame.id='samPortal6';frame.allow='camera';frame.style.cssText='position:fixed;inset:0;border:none;width:100%;height:100dvh;z-index:10000;background:white';main.replaceChildren(frame);
- const rpc=async p=>{let {data,error}=await api.rpc('sam_course_work',{p});if(error)throw Error(error.message);return data};
+ const rpc=async p=>{let {data,error}=await api.rpc('sam_course_work',{p});if(error)throw Object.assign(Error(error.message),{code:error.code});return data};
  const fetch6=async i=>{
  const k=catalog[i];if(!k?.admin||!importedSAM(k))throw Error('صلاحية غير متاحة');
  const [snap,work]=await Promise.all([api.rpc('sam_rc3_read',{course_code:k.code}),rpc({op:'read',course:k.code})]);
@@ -13177,7 +13208,7 @@ function SAMhome6(){
  const a=JSON.parse(res.payload);if(a.id!==k.code||digest!==res.sha||a.arch!==work.imported)throw Error('مراجعة هوية المادة مطلوبة');
  a.printMeta=res.printMeta;return {course:a,work}
  };
- frame.onload=async()=>{try{const list=catalog.map(k=>({code:k.code,title:k.title,org:k.org,term:k.term,arch:archiveSAM(k),imported:!!k.admin&&importedSAM(k),year:importedSAM(k)?'2026/2027':'',semester:importedSAM(k)?'الفصل الدراسي الأول':''}));await Promise.all(list.filter(k=>k.imported).map(async k=>Object.assign(k,await rpc({op:'status',course:k.code}))));if(frame.isConnected)frame.contentWindow.startPortal6(list,{rpc,fetch:fetch6,other:i=>openCourse(i),manage:key=>work(()=>home(key)),reload:()=>work(()=>home()),logout:()=>logout()});}catch(e){if(frame.isConnected){const b=document.createElement('button');b.textContent='تعذر تحميل حالة المواد. اضغط لإعادة المحاولة';b.onclick=()=>work(()=>home());main.replaceChildren(b)}}};
+ frame.onload=async()=>{try{const list=catalog.map(k=>({code:k.code,title:k.title,org:k.org,term:k.term,arch:archiveSAM(k),imported:!!k.admin&&importedSAM(k),year:importedSAM(k)?'2026/2027':'',semester:importedSAM(k)?'الفصل الدراسي الأول':''}));await Promise.all(list.filter(k=>k.imported).map(async k=>Object.assign(k,await rpc({op:'status',course:k.code}))));if(frame.isConnected)frame.contentWindow.startPortal6(list,{rpc,fetch:fetch6,other:i=>openCourse(i),manage:key=>work(()=>home(key)),reload:()=>work(()=>home()),logout:()=>logout()});}catch(e){if(frame.isConnected){const b=document.createElement('button');const denied=e.code==='42501'||e.message==='insufficient_privilege';b.textContent=denied?'تعذر تأكيد صلاحية المواد. اضغط للتحقق من الجلسة.':'تعذر تحميل قائمة المواد. اضغط لإعادة المحاولة';b.onclick=()=>work(()=>secureHome8());main.replaceChildren(b)}}};
  frame.srcdoc=reportDocumentSAM()
 }
 
